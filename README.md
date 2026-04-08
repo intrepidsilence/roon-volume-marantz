@@ -28,6 +28,17 @@ A Roon Extension that provides volume control for Denon and Marantz AV receivers
 docker run -d --name roon-marantz --network host --restart unless-stopped intrepidsilence/roon-volume-marantz:latest
 ```
 
+The image includes a default `config.json` that works out of the box. To customize the extension name, publisher, or other metadata, create your own `config.json` (see `config.json.example`) and mount it:
+
+```bash
+docker run -d \
+  --name roon-marantz \
+  --network host \
+  --restart unless-stopped \
+  -v /path/to/your/config.json:/app/config.json:ro \
+  intrepidsilence/roon-volume-marantz:latest
+```
+
 Then skip to [Configuration](#configuration) to set up your receiver in Roon.
 
 ### Manual Installation
@@ -142,6 +153,11 @@ roon-volume-marantz/
 - Look for the extension in **Settings** → **Extensions**
 - Check the console output for any error messages
 
+### Docker container exits immediately
+
+- Check the logs: `docker logs roon-marantz`
+- If you see a `config.json` error, ensure you are using an up-to-date image that includes the default config, or mount your own `config.json` file (see [Custom Configuration](#custom-configuration))
+
 ### Cannot control volume
 
 - Verify the IP address is correct in settings
@@ -242,6 +258,33 @@ Available tags:
 - `v1.1.1`, `v1.1.0`, etc. - Specific versions
 
 The image supports both `amd64` (Intel/AMD) and `arm64` (Raspberry Pi 4/5, Apple Silicon) architectures.
+
+#### Custom Configuration
+
+The extension requires a `config.json` file for metadata (extension name, publisher, etc.). The Docker image includes a default configuration that works out of the box. To customize it, create a `config.json` based on `config.json.example` and mount it into the container:
+
+```bash
+docker run -d \
+  --name roon-marantz \
+  --network host \
+  --restart unless-stopped \
+  -v /path/to/your/config.json:/app/config.json:ro \
+  intrepidsilence/roon-volume-marantz:latest
+```
+
+#### Docker Compose
+
+```yaml
+services:
+  roon-marantz:
+    image: intrepidsilence/roon-volume-marantz:latest
+    container_name: roon-marantz
+    network_mode: host
+    restart: unless-stopped
+    # Optional: mount a custom config.json
+    # volumes:
+    #   - ./config.json:/app/config.json:ro
+```
 
 #### Building from Source
 
