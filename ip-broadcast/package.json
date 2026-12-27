@@ -1,0 +1,7 @@
+{
+  "name": "ip-broadcast",
+  "version": "1.0.0",
+  "description": "The one function node-roon-api uses from the abandoned 'ip' package (GHSA-2p57-rm9w-gvfp, no fix published)",
+  "license": "Apache-2.0",
+  "main": "index.js"
+}

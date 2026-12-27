@@ -297,6 +297,17 @@ docker run -d --name roon-marantz --network host roon-marantz
 
 ## Development
 
+### Tests
+
+```bash
+npm install
+npm test        # needs Node 18 or newer
+```
+
+They run the whole extension between a stand-in Roon Core and a stand-in receiver on this computer. Nothing is sent to the network, so they never reach a real Roon Core or receiver.
+
+`ip-broadcast/` replaces the abandoned `ip` package that Roon's library asks for (it has a known security hole and no fix). Roon's library uses only one function of it.
+
 ### Testing the HTTP Client
 
 You can test the Marantz client independently:

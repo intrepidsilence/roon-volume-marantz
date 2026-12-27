@@ -5,6 +5,10 @@
   "author": "Your Name",
   "license": "Apache-2.0",
   "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test test/extension.test.js"
+  },
   "engines": {
     "node": ">=8.0.0"
   },
@@ -14,6 +18,10 @@
     "node-roon-api-status": "github:RoonLabs/node-roon-api-status",
     "node-roon-api-volume-control": "github:RoonLabs/node-roon-api-volume-control",
     "node-fetch": "^2.6.7",
-    "fast-xml-parser": "^4.5.1"
+    "fast-xml-parser": "^5.12.2",
+    "ip": "file:ip-broadcast"
+  },
+  "overrides": {
+    "ip": "$ip"
   }
 }

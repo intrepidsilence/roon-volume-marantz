@@ -5,6 +5,7 @@ WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
+COPY ip-broadcast ./ip-broadcast
 
 # Install dependencies
 RUN npm install --production

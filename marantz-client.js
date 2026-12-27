@@ -102,7 +102,7 @@ class MarantzClient extends EventEmitter {
      */
     parseVolume(volumeStr) {
         // Handle null, undefined, or objects
-        if (!volumeStr) {
+        if (volumeStr === null || volumeStr === undefined || volumeStr === '') {
             return null;
         }
 
