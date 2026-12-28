@@ -255,7 +255,7 @@ docker run -d \
 
 Available tags:
 - `latest` - Most recent release
-- `v1.1.1`, `v1.1.0`, etc. - Specific versions
+- `v1.1.3`, `v1.1.2`, etc. - Specific versions
 
 The image supports both `amd64` (Intel/AMD) and `arm64` (Raspberry Pi 4/5, Apple Silicon) architectures.
 
